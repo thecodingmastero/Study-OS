@@ -1,0 +1,7 @@
+output/
+*.iso
+*.qcow2
+*.rpm
+*.key
+*.pem
+.env

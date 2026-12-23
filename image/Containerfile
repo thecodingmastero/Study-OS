@@ -1,0 +1,29 @@
+# Both values come from image/base.env through `just build`.
+ARG BASE_IMAGE
+ARG RPM_BUILDER_IMAGE
+
+FROM ${RPM_BUILDER_IMAGE} AS rpms
+RUN dnf -y install rpm-build
+COPY packages/ /src/
+RUN /src/rpm/build.sh /src /out
+
+FROM ${BASE_IMAGE}
+ARG STUDYOS_VERSION=0.1.0-dev
+
+COPY --from=rpms /out/ /tmp/rpms/
+# These RPMs were built in the stage above and are unsigned. --nogpgcheck is
+# limited to this transaction, with every repository disabled.
+RUN dnf -y install --disablerepo='*' --nogpgcheck /tmp/rpms/*.rpm \
+ && dnf clean all \
+ && rm -rf /tmp/rpms /var/cache/libdnf5 /var/lib/dnf /var/log/dnf5.log*
+
+COPY scripts/set-os-release.sh /tmp/set-os-release.sh
+RUN bash /tmp/set-os-release.sh /usr/lib/os-release "${STUDYOS_VERSION}" \
+ && rm /tmp/set-os-release.sh
+
+RUN systemctl enable firewalld.service
+
+LABEL org.opencontainers.image.title="StudyOS" \
+      org.opencontainers.image.version="${STUDYOS_VERSION}"
+
+RUN bootc container lint
