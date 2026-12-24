@@ -32,3 +32,11 @@ disk:
 # Boot the newest test disk with UEFI
 run-vm:
     scripts/run-vm.sh
+
+# Make a VirtualBox disk and print the command that installs it
+vbox:
+    bash scripts/make-vbox.sh {{image}} {{image_builder}}
+
+# Make the install ISO (run `just build` first)
+iso:
+    bash scripts/make-iso.sh {{image}} {{image_builder}}

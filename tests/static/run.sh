@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 cd "$(dirname "$0")/../.."
-shellcheck scripts/*.sh packages/rpm/*.sh tests/*/*.sh
+shellcheck iso/*.sh scripts/*.sh packages/rpm/*.sh tests/*/*.sh
 python3 -m json.tool packages/studyos-branding/metadata.json >/dev/null
 
 t=$(mktemp); trap 'rm -f "$t"' EXIT

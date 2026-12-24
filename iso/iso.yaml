@@ -1,0 +1,7 @@
+label: "StudyOS-45"
+grub2:
+  timeout: 10
+  entries:
+    - name: "Install StudyOS"
+      linux: "/images/pxeboot/vmlinuz inst.stage2=hd:LABEL=StudyOS-45 inst.graphical rhgb quiet"
+      initrd: "/images/pxeboot/initrd.img"

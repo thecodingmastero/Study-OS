@@ -1,0 +1,16 @@
+# The installer environment that boots from the ISO. It is not the installed OS.
+ARG INSTALLER_BASE_IMAGE=quay.io/fedora/fedora-bootc:45
+FROM ${INSTALLER_BASE_IMAGE}
+
+RUN dnf -y install anaconda anaconda-install-img-deps anaconda-dracut \
+      dracut-config-generic dracut-network dracut-live net-tools plymouth \
+      grub2-efi-x64-cdboot grub2-pc-modules squashfs-tools xorriso isomd5sum \
+      podman python3 default-fonts-core-sans default-fonts-other-sans \
+ && dnf clean all
+
+RUN mkdir -p /boot/efi && cp -a /usr/lib/efi/*/*/EFI /boot/efi/
+
+COPY iso/iso.yaml /usr/lib/image-builder/bootc/iso.yaml
+COPY iso/interactive-defaults.ks /usr/share/anaconda/interactive-defaults.ks
+COPY iso/setup-installer.sh /tmp/setup-installer.sh
+RUN bash /tmp/setup-installer.sh && rm /tmp/setup-installer.sh
