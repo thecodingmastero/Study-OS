@@ -23,6 +23,14 @@ RUN bash /tmp/set-os-release.sh /usr/lib/os-release "${STUDYOS_VERSION}" \
 
 RUN systemctl enable firewalld.service
 
+# StudyOS should not report itself to Fedora's user counter.
+RUN systemctl mask rpm-ostree-countme.timer
+
+# mcelog fails in VMs without machine-check hardware; keep it on real machines.
+RUN mkdir -p /usr/lib/systemd/system/mcelog.service.d \
+ && printf '[Unit]\nConditionVirtualization=no\n' \
+      > /usr/lib/systemd/system/mcelog.service.d/10-studyos.conf
+
 LABEL org.opencontainers.image.title="StudyOS" \
       org.opencontainers.image.version="${STUDYOS_VERSION}"
 

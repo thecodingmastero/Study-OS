@@ -31,11 +31,11 @@ cat <<EOT
 Built output/$name
 
 Paste into a terminal on your desktop. It copies the ISO and creates an empty
-test VM with no network, to prove the install works offline:
+test VM with an unplugged network card, to prove the install works offline:
 
 scp -P 2222 root@127.0.0.1:$PWD/output/$name ~/ &&
 VBoxManage createvm --name StudyOS_install --ostype Fedora_64 --register &&
-VBoxManage modifyvm StudyOS_install --firmware efi --memory 6144 --cpus 4 --graphicscontroller vmsvga --vram 128 --nic1 none &&
+VBoxManage modifyvm StudyOS_install --firmware efi --memory 6144 --cpus 4 --graphicscontroller vmsvga --vram 128 --nic1 null &&
 VBoxManage createmedium disk --filename ~/StudyOS_install.vdi --size 61440 &&
 VBoxManage storagectl StudyOS_install --name SATA --add sata &&
 VBoxManage storageattach StudyOS_install --storagectl SATA --port 0 --device 0 --type hdd --medium ~/StudyOS_install.vdi &&

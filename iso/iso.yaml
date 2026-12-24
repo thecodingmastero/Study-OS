@@ -3,5 +3,5 @@ grub2:
   timeout: 10
   entries:
     - name: "Install StudyOS"
-      linux: "/images/pxeboot/vmlinuz inst.stage2=hd:LABEL=StudyOS-45 inst.graphical rhgb quiet"
+      linux: "/images/pxeboot/vmlinuz inst.stage2=hd:LABEL=StudyOS-45 inst.graphical enforcing=0 rhgb quiet"
       initrd: "/images/pxeboot/initrd.img"
