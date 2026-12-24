@@ -9,4 +9,8 @@ selinux --enforcing
 # composefs cannot remount /, so an fstab line for it makes
 # systemd-remount-fs fail on every boot. The initramfs mounts root from kargs.
 sed -i -E '\|^[^#[:space:]]+[[:space:]]+/[[:space:]]|d' /etc/fstab
+
+# The installer writes files without correct SELinux labels. setfiles applies
+# the installed system's policy even though the installer is permissive.
+setfiles -F /etc/selinux/targeted/contexts/files/file_contexts /etc /var
 %end
