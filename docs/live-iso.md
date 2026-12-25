@@ -1,19 +1,20 @@
-# Milestone 2: Try StudyOS
+# Milestone 2: one ISO to try and install
 
     just build && just live
 
-A separate ISO for now, so the working install ISO is not touched. The two
-merge into one boot menu once this one works.
+Boots to a Plasma live session with an "Install StudyOS" launcher.
+`just iso` still builds the separate installer, which is known to work.
 
 ## Done when
 
-- [ ] Boots to Plasma with no password prompt
-- [ ] StudyOS identity and wallpaper are visible
-- [ ] Network works and Firefox opens
-- [ ] Shutdown works, and nothing is kept after a reboot
+- [x] Live session: no password prompt, wallpaper, Firefox, shutdown
+- [ ] "Install StudyOS" opens the installer
+- [ ] It installs to the blank disk with no internet
+- [ ] With the ISO ejected, the installed system passes `verify-m1.sh`
 
 ## Known limits
 
-- Untested.
+- Installing from the live session is untested.
 - SELinux is permissive in the live session only.
-- No installer inside the live session yet.
+- Anaconda's bootc support does not cover multi-disk setups or arbitrary
+  mount points.

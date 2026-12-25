@@ -2,9 +2,14 @@
 ARG STUDYOS_IMAGE=localhost/studyos:dev
 FROM ${STUDYOS_IMAGE}
 
-RUN dnf -y install dracut-live livesys-scripts grub2-efi-x64-cdboot \
+RUN dnf -y install anaconda anaconda-install-env-deps anaconda-live dracut-live livesys-scripts grub2-efi-x64-cdboot \
       squashfs-tools xorriso isomd5sum \
  && dnf clean all
+
+# "Install to Hard Drive" inside the live session. It installs the clean OS
+# image embedded on the ISO, not the running live system.
+COPY iso/interactive-defaults.ks /usr/share/anaconda/interactive-defaults.ks
+RUN sed -i 's/^Name=.*/Name=Install StudyOS/; /^Name\[/d' /usr/share/applications/liveinst.desktop
 
 # Start a Plasma live session with a temporary user.
 RUN sed -i 's/^livesys_session=.*/livesys_session="kde"/' /etc/sysconfig/livesys \
