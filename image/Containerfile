@@ -21,7 +21,8 @@ COPY scripts/set-os-release.sh /tmp/set-os-release.sh
 RUN bash /tmp/set-os-release.sh /usr/lib/os-release "${STUDYOS_VERSION}" \
  && rm /tmp/set-os-release.sh
 
-RUN systemctl enable firewalld.service
+COPY system/usr/ /usr/
+RUN systemctl enable firewalld.service studyos-label-home.service
 
 # StudyOS should not report itself to Fedora's user counter.
 RUN systemctl mask rpm-ostree-countme.timer

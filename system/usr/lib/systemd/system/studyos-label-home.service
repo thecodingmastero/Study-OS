@@ -1,0 +1,15 @@
+[Unit]
+Description=Label home folders once after installation
+ConditionSecurity=selinux
+ConditionPathExists=!/var/lib/studyos/home-labelled
+RequiresMountsFor=/var/home
+Before=systemd-user-sessions.service display-manager.service
+
+[Service]
+Type=oneshot
+StateDirectory=studyos
+ExecStart=/usr/sbin/restorecon -RF /var/home
+ExecStartPost=/usr/bin/touch /var/lib/studyos/home-labelled
+
+[Install]
+WantedBy=multi-user.target

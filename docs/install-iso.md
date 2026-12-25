@@ -23,6 +23,9 @@ For a later ISO, attach it to the same VM on port 1 instead of creating a new on
 - The installer refuses to start on a machine with no network device at all.
 - `NetworkManager-wait-online.service` can fail with no connection.
 
+- The installer can leave the new home folder mislabelled.
+  `studyos-label-home.service` corrects it on first boot.
+
 ## Known unknowns
 
 - Untested on Fedora 45.
