@@ -1,0 +1,21 @@
+# Try StudyOS: the OS image itself, made bootable from an ISO.
+ARG STUDYOS_IMAGE=localhost/studyos:dev
+FROM ${STUDYOS_IMAGE}
+
+RUN dnf -y install dracut-live livesys-scripts grub2-efi-x64-cdboot \
+      squashfs-tools xorriso isomd5sum \
+ && dnf clean all
+
+# Start a Plasma live session with a temporary user.
+RUN sed -i 's/^livesys_session=.*/livesys_session="kde"/' /etc/sysconfig/livesys \
+ && grep -qx 'livesys_session="kde"' /etc/sysconfig/livesys \
+ && systemctl enable livesys.service livesys-late.service \
+ && systemctl mask plasma-setup.service
+
+RUN mkdir -p /boot/efi "$(realpath -m /root)" \
+ && cp -a /usr/lib/efi/*/*/EFI /boot/efi/ \
+ && kernel=$(find /usr/lib/modules -mindepth 1 -maxdepth 1 -printf '%f\n' | sort -V | tail -1) \
+ && DRACUT_NO_XATTR=1 dracut --force --zstd --reproducible --no-hostonly \
+      --add dmsquash-live "/usr/lib/modules/$kernel/initramfs.img" "$kernel"
+
+COPY iso/live/iso.yaml /usr/lib/image-builder/bootc/iso.yaml

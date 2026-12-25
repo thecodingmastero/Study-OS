@@ -40,3 +40,7 @@ vbox:
 # Make the install ISO (run `just build` first)
 iso:
     bash scripts/make-iso.sh {{image}} {{image_builder}}
+
+# Make the Try StudyOS live ISO (run `just build` first)
+live:
+    bash scripts/make-live.sh {{image}} {{image_builder}}

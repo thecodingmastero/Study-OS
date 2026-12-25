@@ -1,0 +1,8 @@
+label: "StudyOS-Live-45"
+grub2:
+  timeout: 10
+  entries:
+    # Permissive for the live session only: the ISO filesystem has no labels.
+    - name: "Try StudyOS"
+      linux: "/images/pxeboot/vmlinuz root=live:CDLABEL=StudyOS-Live-45 rd.live.image enforcing=0 rhgb quiet"
+      initrd: "/images/pxeboot/initrd.img"
