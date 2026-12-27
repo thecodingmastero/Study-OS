@@ -2,8 +2,7 @@ Name:           studyos-branding
 Version:        0.1.0
 Release:        1
 Summary:        StudyOS wallpaper and desktop defaults
-# Replace once the project licence is chosen.
-License:        LicenseRef-TBD
+License:        GPL-3.0-or-later
 BuildArch:      noarch
 Source0:        metadata.json
 Source1:        wallpaper.png

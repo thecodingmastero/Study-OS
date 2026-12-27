@@ -10,6 +10,15 @@ RUN /src/rpm/build.sh /src /out
 FROM ${BASE_IMAGE}
 ARG STUDYOS_VERSION=0.1.0-dev
 
+# A Fedora Remix may not ship Fedora's logo or release packages. --allowerasing
+# lets dnf remove them; tests/image/check.sh makes sure nothing else was lost.
+RUN dnf -y install --allowerasing generic-logos generic-release \
+      generic-release-notes \
+ && dnf clean all
+
+COPY scripts/drop-ostree-release.sh /tmp/drop.sh
+RUN bash /tmp/drop.sh && rm /tmp/drop.sh
+
 COPY --from=rpms /out/ /tmp/rpms/
 # These RPMs were built in the stage above and are unsigned. --nogpgcheck is
 # limited to this transaction, with every repository disabled.
@@ -33,6 +42,8 @@ RUN mkdir -p /usr/lib/systemd/system/mcelog.service.d \
       > /usr/lib/systemd/system/mcelog.service.d/10-studyos.conf
 
 LABEL org.opencontainers.image.title="StudyOS" \
+      org.opencontainers.image.source="https://github.com/thecodingmastero/Study-OS" \
+      org.opencontainers.image.licenses="GPL-3.0-or-later" \
       org.opencontainers.image.version="${STUDYOS_VERSION}"
 
 RUN bootc container lint

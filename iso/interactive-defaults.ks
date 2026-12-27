@@ -1,6 +1,6 @@
 # Install the StudyOS image stored on the ISO. Disk and user stay interactive.
-# target-imgref is where updates will come from; a registry arrives in M3.
-bootc --source-imgref containers-storage:localhost/studyos:dev --target-imgref localhost/studyos:dev
+# target-imgref is where installed systems look for updates.
+bootc --source-imgref containers-storage:localhost/studyos:dev --target-imgref ghcr.io/thecodingmastero/study-os:testing
 
 # The installer boots permissive (see iso.yaml). The installed system must not.
 selinux --enforcing

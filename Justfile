@@ -2,6 +2,9 @@ set shell := ["bash", "-euo", "pipefail", "-c"]
 
 image := "localhost/studyos:dev"
 image_builder := env_var_or_default("IMAGE_BUILDER", "ghcr.io/osbuild/image-builder-cli:latest")
+repo := "ghcr.io/thecodingmastero/study-os"
+base_mirror := "ghcr.io/thecodingmastero/study-os-base"
+version := env_var_or_default("STUDYOS_VERSION", "0.1.0-dev")
 
 default:
     @just --list
@@ -17,9 +20,12 @@ pin:
 # Build the OS image into root's container storage
 build:
     source image/base.env; \
+    base=$(bash scripts/base-image.sh "$BASE_IMAGE" {{base_mirror}}); \
+    builder=$(bash scripts/base-image.sh "$RPM_BUILDER_IMAGE" {{base_mirror}}); \
     sudo podman build -f image/Containerfile -t {{image}} \
-      --build-arg BASE_IMAGE="$BASE_IMAGE" \
-      --build-arg RPM_BUILDER_IMAGE="$RPM_BUILDER_IMAGE" .
+      --build-arg BASE_IMAGE="$base" \
+      --build-arg RPM_BUILDER_IMAGE="$builder" \
+      --build-arg STUDYOS_VERSION="{{version}}" .
 
 # Check the built image
 test-image:
@@ -44,3 +50,11 @@ iso:
 # Make the Try StudyOS live ISO (run `just build` first)
 live:
     bash scripts/make-live.sh {{image}} {{image_builder}}
+
+# Copy the pinned base images to our registry (CI does this)
+mirror-base:
+    bash scripts/mirror-base.sh image/base.env {{base_mirror}}
+
+# Push the built image to the testing channel (CI does this)
+publish:
+    bash scripts/publish.sh {{image}} {{repo}} {{version}}

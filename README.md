@@ -15,5 +15,6 @@ not yet been built or booted.
 
 Start with [docs/build.md](docs/build.md).
 
-No licence has been chosen yet. Images are not ready for redistribution: they
-still contain Fedora logos and branding.
+StudyOS's own code and artwork are licensed GPL-3.0-or-later (see `LICENSE`).
+Fedora, KDE and other components keep their own licences. StudyOS is not
+endorsed by or affiliated with the Fedora Project.
