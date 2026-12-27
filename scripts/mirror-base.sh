@@ -10,7 +10,7 @@ for key in BASE_IMAGE RPM_BUILDER_IMAGE; do
     name=${ref%@*}
     name=${name%:*}
     tag="${key,,}-${digest:7:12}"
-    if skopeo inspect --raw "docker://$mirror:$tag" >/dev/null 2>&1; then
+    if sudo skopeo inspect --raw "docker://$mirror:$tag" >/dev/null 2>&1; then
         echo "$tag already mirrored"
         continue
     fi
